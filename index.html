@@ -719,357 +719,363 @@
       }
       body.printing-custom-area .card { border: none !important; padding: 0 !important; }
     }
-	/* =====================================================================
-       TEMA VISUAL KHAS TKA / PUSMENDIK KEMENDIKBUD (OVERRIDE SISWA & UJIAN)
-       ===================================================================== */
-    :root {
-      --tka-blue: #1a56db;
-      --tka-blue-dark: #1e429f;
-      --tka-blue-header: #2563eb;
-      --tka-bg: #eef2f6;
-      --tka-yellow: #f59e0b;
-      --tka-yellow-hover: #d97706;
-    }
+  
 
-    /* 1. LOGIN ALA PUSMENDIK */
-    .login-wrapper.tka-theme {
-      background: var(--tka-bg);
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 0;
-    }
-    .tka-top-banner {
-      width: 100%;
-      background: linear-gradient(90deg, var(--tka-blue-dark) 0%, var(--tka-blue-header) 100%);
-      color: #fff;
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    }
-    .tka-top-banner img {
-      width: 54px;
-      height: 54px;
-      background: #fff;
-      border-radius: 10px;
-      padding: 4px;
-      object-fit: contain;
-    }
-    .tka-login-container {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .tka-login-card {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 8px;
-      border-top: 5px solid var(--tka-blue);
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
-      padding: 32px 28px;
-    }
-
-    /* 2. RUANG UJIAN TKA (HEADER, SUB-HEADER, SOAL, DRAWER, FOOTER 3 TOMBOL) */
-    .exam-runner-wrapper.tka-exam-mode {
-      background: #e5e7eb;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    .tka-exam-header {
-      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
-      color: #fff;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 200;
-    }
-    .tka-exam-subheader {
-      background: #ffffff;
-      border-bottom: 1px solid #cbd5e1;
-      padding: 10px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+  /* ============================================================
+     TKA-INSPIRED EXAM INTERFACE — visual layer only
+     Menjaga seluruh ID, event handler, dan alur CBT yang sudah ada.
+     ============================================================ */
+  #examRunnerView {
+    --tka-ink: #172b4d;
+    --tka-blue: #174ea6;
+    --tka-blue-soft: #eaf2ff;
+    --tka-line: #d9e2ef;
+    --tka-bg: #f3f6fb;
+    background: var(--tka-bg);
+    min-height: 100vh;
+  }
+  #examRunnerView .exam-header {
+    background: #fff;
+    color: var(--tka-ink);
+    min-height: 76px;
+    padding: 12px clamp(16px, 3vw, 42px);
+    border-bottom: 1px solid var(--tka-line);
+    box-shadow: 0 2px 10px rgba(20, 45, 85, .06);
+    gap: 16px;
+  }
+  #examRunnerView #runnerExamTitle {
+    color: var(--tka-ink);
+    font-size: 17px !important;
+    letter-spacing: -.25px;
+  }
+  #examRunnerView #runnerStudentIdentity {
+    color: #687991 !important;
+    margin-top: 3px;
+  }
+  #examRunnerView #autoSaveIndicator {
+    color: #16734a;
+    background: #eaf7f0 !important;
+    border: 1px solid #c9ead8;
+    border-radius: 7px !important;
+  }
+  #examRunnerView .exam-timer-box {
+    background: #fff7e8;
+    color: #9a5b00;
+    border: 1px solid #f1d49a;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 9px 14px;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+  #examRunnerView .exam-body {
+    max-width: 1440px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    margin: 24px auto;
+    padding: 0 clamp(14px, 2.5vw, 34px);
+  }
+  #examRunnerView .question-stage,
+  #examRunnerView .question-nav-panel {
+    border: 1px solid var(--tka-line);
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(28, 55, 90, .045);
+  }
+  #examRunnerView .question-stage {
+    padding: clamp(20px, 3vw, 36px);
+    min-height: 520px;
+  }
+  #examRunnerView #runnerQNumberBadge {
+    color: #174ea6;
+    background: #eaf2ff;
+    border: 1px solid #cbdcff;
+    border-radius: 6px;
+    font-size: 12px !important;
+    letter-spacing: .35px;
+    padding: 7px 12px !important;
+  }
+  #examRunnerView #runnerQTypeBadge {
+    color: #53647c;
+    background: #f1f4f8;
+    border: 1px solid #e0e6ee;
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  #examRunnerView #runnerQuestionText {
+    color: #24364f;
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+    margin: 22px 0 18px !important;
+  }
+  #examRunnerView #runnerQuestionImageBox {
+    margin: 18px 0 22px !important;
+  }
+  #examRunnerView .q-image-preview {
+    border-radius: 8px;
+    border-color: var(--tka-line);
+  }
+  #examRunnerView .option-choice-card {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid #d9e2ef;
+    border-radius: 8px;
+    background: #fff;
+    margin: 11px 0;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+  #examRunnerView .option-choice-card:hover {
+    border-color: #8eafe3;
+    background: #f8fbff;
+  }
+  #examRunnerView .option-choice-card.selected {
+    border: 1.5px solid #2763b8;
+    background: #eff5ff;
+    box-shadow: 0 0 0 2px rgba(39, 99, 184, .07);
+  }
+  #examRunnerView .option-choice-card input {
+    accent-color: #1d5caf;
+  }
+  #examRunnerView .question-nav-panel {
+    padding: 20px;
+    background: #fff;
+    top: 94px;
+  }
+  #examRunnerView .question-nav-panel > div:first-child {
+    color: var(--tka-ink);
+    font-size: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  #examRunnerView .q-number-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+  }
+  #examRunnerView .q-num-btn {
+    height: 39px;
+    border: 1px solid #cbd6e5;
+    border-radius: 6px;
+    color: #42536b;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  #examRunnerView .q-num-btn.answered {
+    background: #e7f5ed;
+    border-color: #8bc8a5;
+    color: #176b43;
+  }
+  #examRunnerView .q-num-btn.doubt {
+    background: #fff3d9;
+    border-color: #e7bd67;
+    color: #8b5700;
+  }
+  #examRunnerView .q-num-btn.current {
+    outline: 2px solid #1e5eb5;
+    outline-offset: 2px;
+    color: #174ea6;
+    background: #eaf2ff;
+  }
+  #examRunnerView #btnPrevQuestion,
+  #examRunnerView #btnNextQuestion {
+    min-width: 150px;
+    border-radius: 7px;
+    padding: 11px 16px;
+  }
+  #examRunnerView #btnNextQuestion {
+    background: #174ea6;
+  }
+  #examRunnerView #btnRunnerFinishExam {
+    border-radius: 7px;
+    background: #174ea6;
+    box-shadow: none;
+  }
+  #examRunnerView label:has(#runnerDoubtCheckbox) {
+    border: 1px solid #efd59e;
+    background: #fff8e9 !important;
+    color: #8b5a08 !important;
+    border-radius: 6px !important;
+  }
+  #examRunnerView .table-responsive {
+    border-color: var(--tka-line);
+    border-radius: 8px;
+  }
+  #examRunnerView table.data-table th {
+    background: #f3f6fb;
+  }
+  @media (max-width: 960px) {
+    #examRunnerView .exam-header {
       position: sticky;
       top: 0;
-      z-index: 190;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      padding: 12px 16px;
     }
-    .tka-font-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: #475569;
-      font-weight: 600;
-    }
-    .tka-font-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 5px;
-      padding: 4px 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tka-font-btn:hover, .tka-font-btn.active {
-      background: var(--tka-blue);
-      color: #fff;
-      border-color: var(--tka-blue);
-    }
-    .tka-timer-pill {
-      display: flex;
-      align-items: center;
-      border: 1.5px solid var(--tka-blue);
-      border-radius: 6px;
-      overflow: hidden;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tka-timer-label {
-      background: #eff6ff;
-      color: var(--tka-blue-dark);
-      padding: 6px 12px;
-    }
-    .tka-timer-value {
-      background: var(--tka-blue);
-      color: #fff;
-      padding: 6px 14px;
-      font-family: monospace;
-      font-size: 15px;
-      letter-spacing: 1px;
-    }
-    .tka-timer-value.danger-blink {
-      background: #dc2626;
-      animation: pulseTimer 1s infinite;
-    }
-    @keyframes pulseTimer {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-
-    /* Area Konten Soal Utama TKA (Lebar Penuh Seperti Aslinya) */
-    .tka-main-stage {
-      flex: 1;
-      max-width: 1180px;
-      width: 100%;
-      margin: 18px auto 90px;
-      padding: 0 16px;
-    }
-    .tka-question-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 26px 30px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-
-    /* Gaya Huruf Bulat A, B, C, D, E khas Pusmendik */
-    .tka-option-row {
-      display: flex;
-      align-items: flex-start;
+    #examRunnerView .exam-body {
+      grid-template-columns: 1fr;
+      margin: 14px auto;
       gap: 14px;
-      padding: 12px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s;
-      background: #fff;
     }
-    .tka-option-row:hover {
-      background: #f8fafc;
-      border-color: #93c5fd;
+    #examRunnerView .question-nav-panel {
+      position: static;
+      order: -1;
     }
-    .tka-option-row.selected {
-      background: #eff6ff;
-      border-color: var(--tka-blue);
+    #examRunnerView .q-number-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
     }
-    .tka-opt-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #334155;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .tka-option-row.selected .tka-opt-circle {
-      background: var(--tka-blue);
-      border-color: var(--tka-blue);
-      color: #fff;
-    }
-    .tka-opt-square {
-      width: 28px;
-      height: 28px;
-      border-radius: 5px;
-      border: 2px solid #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #334155;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .tka-option-row.selected .tka-opt-square {
-      background: var(--tka-blue);
-      border-color: var(--tka-blue);
-      color: #fff;
-    }
-
-    /* Footer Fixed 3 Tombol Ikonik TKA */
-    .tka-exam-footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid #cbd5e1;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 195;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
-    }
-    .tka-btn-prev {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tka-btn-prev:disabled {
-      background: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
-    }
-    .tka-btn-doubt {
-      background: var(--tka-yellow);
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
-    }
-    .tka-btn-next {
-      background: var(--tka-blue);
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tka-btn-finish {
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tka-btn-finish:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    /* Drawer / Modal Daftar Soal Pusmendik */
-    .tka-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 300;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .tka-drawer-panel {
-      background: #fff;
+  }
+  @media (max-width: 560px) {
+    #examRunnerView .exam-header > div:last-child {
       width: 100%;
-      max-width: 380px;
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+      justify-content: space-between !important;
+      flex-wrap: wrap;
+      gap: 8px !important;
     }
-    .tka-q-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      overflow-y: auto;
-      padding: 8px 4px;
-      flex: 1;
-      align-content: start;
+    #examRunnerView #autoSaveIndicator {
+      font-size: 10px !important;
+      padding: 5px 7px !important;
     }
-    .tka-q-box {
-      position: relative;
-      height: 44px;
-      border: 2px solid #94a3b8;
-      background: #fff;
-      color: #0f172a;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    #examRunnerView .exam-timer-box {
+      font-size: 15px;
+      padding: 7px 10px;
     }
-    .tka-q-box.answered {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #fff;
+    #examRunnerView .question-stage {
+      padding: 18px 15px;
+      min-height: 0;
     }
-    .tka-q-box.doubt {
-      background: var(--tka-yellow);
-      border-color: var(--tka-yellow);
-      color: #fff;
+    #examRunnerView .q-number-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .tka-q-box.current {
-      border-color: var(--tka-blue);
-      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.3);
+    #examRunnerView #btnPrevQuestion,
+    #examRunnerView #btnNextQuestion {
+      min-width: 0;
+      font-size: 12px;
+      padding: 10px;
     }
-  </style>
+  }
+
+</style>
+
+<style id="tka-resmi-style">
+/* Penyegaran visual bergaya aplikasi asesmen TKA: formal, ringkas, ungu-putih. */
+:root {
+  --tka-primary: #56358c;
+  --tka-primary-dark: #402568;
+  --tka-primary-soft: #f1ecf8;
+  --tka-accent: #7350a8;
+  --tka-border: #ded8e8;
+  --tka-bg: #f5f4f7;
+  --tka-text: #292532;
+}
+#examRunnerView {
+  background: var(--tka-bg) !important;
+  color: var(--tka-text);
+}
+#examRunnerView .exam-header {
+  background: #fff !important;
+  color: var(--tka-text) !important;
+  border-bottom: 3px solid var(--tka-primary) !important;
+  box-shadow: 0 2px 8px rgba(35, 24, 52, .08) !important;
+}
+#examRunnerView .exam-header h1,
+#examRunnerView .exam-header h2,
+#examRunnerView .exam-header .exam-title {
+  color: var(--tka-primary-dark) !important;
+  font-weight: 700 !important;
+  letter-spacing: .1px;
+}
+#examRunnerView .exam-body {
+  background: var(--tka-bg) !important;
+}
+#examRunnerView .question-stage,
+#examRunnerView .question-nav-panel {
+  background: #fff !important;
+  border: 1px solid var(--tka-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(35, 24, 52, .045) !important;
+}
+#examRunnerView #runnerQuestionText {
+  color: #25212d !important;
+  line-height: 1.75 !important;
+  font-size: 16px !important;
+}
+#examRunnerView #runnerAnswerOptionsArea button,
+#examRunnerView #runnerAnswerOptionsArea label,
+#examRunnerView #runnerAnswerOptionsArea .answer-option {
+  border: 1px solid #d8d3df !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #302b38 !important;
+  transition: background .15s ease, border-color .15s ease;
+}
+#examRunnerView #runnerAnswerOptionsArea button:hover,
+#examRunnerView #runnerAnswerOptionsArea label:hover,
+#examRunnerView #runnerAnswerOptionsArea .answer-option:hover {
+  border-color: var(--tka-accent) !important;
+  background: #f8f5fc !important;
+}
+#examRunnerView #runnerAnswerOptionsArea button.selected,
+#examRunnerView #runnerAnswerOptionsArea label.selected,
+#examRunnerView #runnerAnswerOptionsArea .answer-option.selected,
+#examRunnerView #runnerAnswerOptionsArea input:checked + label {
+  border-color: var(--tka-primary) !important;
+  background: var(--tka-primary-soft) !important;
+  color: var(--tka-primary-dark) !important;
+}
+#examRunnerView #runnerNavGrid button,
+#examRunnerView #runnerNavGrid .nav-question,
+#examRunnerView #runnerNavGrid .question-number {
+  border-radius: 5px !important;
+  border: 1px solid #d7d1df !important;
+  background: #fff !important;
+  color: #40394b !important;
+  font-weight: 600 !important;
+}
+#examRunnerView #runnerNavGrid button.current,
+#examRunnerView #runnerNavGrid .current {
+  background: var(--tka-primary) !important;
+  border-color: var(--tka-primary) !important;
+  color: #fff !important;
+}
+#examRunnerView #runnerNavGrid button.answered,
+#examRunnerView #runnerNavGrid .answered {
+  background: #e8e1f1 !important;
+  border-color: #b9a8d0 !important;
+  color: var(--tka-primary-dark) !important;
+}
+#examRunnerView button,
+#examRunnerView .btn {
+  border-radius: 6px;
+}
+#examRunnerView #btnPrevQuestion,
+#examRunnerView #btnNextQuestion {
+  border: 1px solid var(--tka-primary) !important;
+  background: #fff !important;
+  color: var(--tka-primary) !important;
+  font-weight: 600 !important;
+}
+#examRunnerView #btnNextQuestion {
+  background: var(--tka-primary) !important;
+  color: #fff !important;
+}
+#examRunnerView #btnRunnerFinishExam {
+  background: #a33a42 !important;
+  border-color: #a33a42 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+#examRunnerView .timer,
+#examRunnerView [class*="timer"] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  #examRunnerView .question-stage,
+  #examRunnerView .question-nav-panel {
+    border-radius: 6px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -1085,40 +1091,28 @@
   <!-- =====================================================================
        1. VIEW: HALAMAN LOGIN (GURU & SISWA)
        ===================================================================== -->
-<!-- =====================================================================
-       1. VIEW: HALAMAN LOGIN ALA PUSMENDIK / TKA
-       ===================================================================== -->
-  <div id="loginView" class="login-wrapper tka-theme">
-    <div class="tka-top-banner">
-      <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Instansi">
-      <div>
-        <div id="loginSchoolName" style="font-size:18px; font-weight:800; letter-spacing:0.4px;">DAP CBT NUSANTARA</div>
-        <div id="loginSubtitle" style="font-size:12.5px; color:#dbeafe;">Aplikasi Computer Based Test — Standar Tes Kemampuan Akademik (TKA)</div>
-      </div>
-    </div>
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
+      <div id="loginSchoolName" class="login-title">DAP CBT NUSANTARA</div>
+      <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
-    <div class="tka-login-container">
-      <div class="tka-login-card">
-        <h2 style="font-size:20px; font-weight:800; color:#0f172a; margin-bottom:4px;">Selamat Datang</h2>
-        <p style="font-size:13px; color:#64748b; margin-bottom:22px;">Silakan login dengan username dan password yang telah Anda miliki.</p>
-
-        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
-          <div class="form-group">
-            <label><i class="fa-solid fa-user"></i> Username / NIS Peserta</label>
-            <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan Username atau NIS" required autocomplete="username">
-          </div>
-          <div class="form-group">
-            <label><i class="fa-solid fa-key"></i> Password</label>
-            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password">
-          </div>
-          <button type="submit" class="btn btn-primary btn-block" style="background:var(--tka-blue); padding:12px; font-size:14.5px; border-radius:999px; margin-top:10px;">
-            <i class="fa-solid fa-right-to-bracket"></i> Login
-          </button>
-        </form>
-
-        <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted); text-align:center;">
-          Pastikan perangkat terhubung ke internet yang stabil sebelum memulai tes.
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Username atau NIS Siswa</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan Username atau NIS" required autocomplete="username">
         </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15px; margin-top:8px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk Aplikasi
+        </button>
+      </form>
+
+      <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
+        Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
     </div>
   </div>
@@ -1185,7 +1179,7 @@
           <i class="fa-solid fa-shield-halved"></i> Monitoring & Reset Login
         </button>
         <button class="nav-btn" data-tab="tabPrintAdmin" onclick="switchTeacherTab('tabPrintAdmin')">
-          <i class="fa-solid fa-print"></i> Cetak Kartu & Daftar Hadir
+          <i class="fa-solid fa-print"></i> Cetak Kartu Daftar Hadir & Berita Acara
         </button>
       </nav>
 
@@ -1993,70 +1987,55 @@
     </div>
   </div>
 
-<!-- =====================================================================
-       3. VIEW: KONFIRMASI DATA PESERTA & PILIH UJIAN (ALA TKA PUSMENDIK)
+  <!-- =====================================================================
+       3. VIEW: DASHBOARD SISWA
        ===================================================================== -->
-  <div id="studentDashboardView" class="hidden" style="min-height:100vh; background:var(--tka-bg); display:flex; flex-direction:column;">
-    <header class="tka-exam-header">
+  <div id="studentDashboardView" class="hidden" style="min-height:100vh; background:var(--bg-body);">
+    <header class="topbar" style="background:var(--primary-dark); color:#fff; border:none;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:40px; height:40px; border-radius:8px; background:#fff; padding:3px; object-fit:contain;">
+        <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
         <div>
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">DAP CBT SEKOLAH</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#dbeafe;">Aplikasi Ujian Berbasis Komputer</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian</div>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span id="studentProfileBadge" style="background:rgba(255,255,255,0.16); padding:6px 14px; border-radius:6px; font-size:12.5px; font-weight:600;"></span>
-        <button class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.35);" onclick="loadStudentDashboard()" title="Segarkan Jadwal">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span id="studentProfileBadge" style="background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600;"></span>
+        <button class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" onclick="loadStudentDashboard()">
           <i class="fa-solid fa-rotate"></i>
         </button>
         <button class="btn btn-danger btn-sm" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Logout
+          <i class="fa-solid fa-power-off"></i> Keluar
         </button>
       </div>
     </header>
 
-    <div class="content-container" style="max-width:1100px; flex:1;">
-      <!-- Kartu Konfirmasi Identitas Peserta (Layout 2 Kolom Khas Pusmendik) -->
-      <div class="card" style="border-top:4px solid var(--tka-blue); padding:22px 26px;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
-          <div>
-            <h2 id="studentWelcomeTitle" style="font-size:18px; font-weight:800; color:#0f172a;">Konfirmasi Data Peserta</h2>
-            <p id="studentWelcomeMeta" style="font-size:12.5px; color:#64748b;">Periksa kesesuaian identitas Anda di bawah ini sebelum memulai tes.</p>
-          </div>
-          <span class="badge badge-blue" style="font-size:12px; padding:6px 12px;"><i class="fa-solid fa-circle-check"></i> Status: Siap Ujian</span>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; background:#f8fafc; padding:14px 18px; border-radius:8px; border:1px solid #e2e8f0; font-size:13px;">
-          <div><span style="color:#64748b; display:block; font-size:11.5px;">Nama Lengkap Peserta</span><strong id="tkaCardName">-</strong></div>
-          <div><span style="color:#64748b; display:block; font-size:11.5px;">Nomor Induk / Peserta (NIS)</span><strong id="tkaCardNis">-</strong></div>
-          <div><span style="color:#64748b; display:block; font-size:11.5px;">Kelas / Rombongan Belajar</span><strong id="tkaCardClass">-</strong></div>
-          <div><span style="color:#64748b; display:block; font-size:11.5px;">Asal Sekolah</span><strong id="tkaCardSchool">-</strong></div>
-        </div>
+    <div class="content-container" style="max-width:1140px;">
+      <div class="card" style="background:linear-gradient(135deg, #1e3a8a, #1d4ed8); color:#fff; border:none;">
+        <h2 id="studentWelcomeTitle" style="font-size:20px; font-weight:800; margin-bottom:4px;">Selamat Datang, Peserta!</h2>
+        <p id="studentWelcomeMeta" style="font-size:13.5px; color:#dbeafe;">Pastikan koneksi internet stabil dan periksa jadwal ujian yang tersedia untuk kelas Anda di bawah ini.</p>
       </div>
 
-      <!-- Daftar Paket Tes / Ujian Aktif -->
-      <div class="card" style="border-top:4px solid var(--tka-blue);">
+      <div class="card">
         <div class="card-header">
-          <div class="card-title"><i class="fa-solid fa-file-signature" style="color:var(--tka-blue);"></i> Daftar Tes / Mata Uji Tersedia</div>
+          <div class="card-title"><i class="fa-solid fa-laptop-code" style="color:var(--primary);"></i> Daftar Ujian Tersedia Untuk Kelas Anda</div>
         </div>
         <div id="studentAvailableExamsContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:16px;"></div>
       </div>
 
-      <!-- Riwayat Hasil Tes -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--secondary);"></i> Riwayat Tes yang Telah Diselesaikan</div>
+          <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--secondary);"></i> Riwayat Ujian yang Telah Dikerjakan</div>
         </div>
         <div class="table-responsive">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Nama Tes / Ujian</th>
+                <th>Nama Ujian</th>
                 <th>Mata Pelajaran</th>
-                <th>Waktu Selesai</th>
+                <th>Waktu Pengumpulan</th>
                 <th>Benar / Salah</th>
-                <th>Skor / Nilai</th>
+                <th>Nilai Akhir</th>
                 <th>Status</th>
                 <th>Pembahasan</th>
               </tr>
@@ -2067,110 +2046,80 @@
       </div>
     </div>
   </div>
- <!-- =====================================================================
-       4. VIEW: RUANG PENGERJAAN SOAL ALA TKA / PUSMENDIK KEMENDIKBUD
-       ===================================================================== -->
-  <div id="examRunnerView" class="exam-runner-wrapper tka-exam-mode hidden">
-    <!-- Header Biru Pusmendik -->
-    <header class="tka-exam-header">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <div style="background:#fff; color:var(--tka-blue-dark); width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px;">
-          CBT
-        </div>
-        <div>
-          <div id="runnerExamTitle" style="font-size:15px; font-weight:800; letter-spacing:0.3px;">TES KEMAMPUAN AKADEMIK</div>
-          <div id="runnerStudentIdentity" style="font-size:12px; color:#dbeafe;">Peserta: -</div>
-        </div>
-      </div>
 
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div id="cheatWarningBadge" class="hidden" style="font-size:12px; background:#fef3c7; color:#92400e; font-weight:700; padding:6px 12px; border-radius:6px;">
-          <i class="fa-solid fa-triangle-exclamation"></i> Pelanggaran: <span id="cheatBadgeCount">0</span>x
+  <!-- =====================================================================
+       4. VIEW: RUANG PENGERJAAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR)
+       ===================================================================== -->
+  <div id="examRunnerView" class="exam-runner-wrapper hidden">
+    <header class="exam-header">
+      <div>
+        <div id="runnerExamTitle" style="font-size:16px; font-weight:800;">UJIAN SEKOLAH</div>
+        <div id="runnerStudentIdentity" style="font-size:12px; color:#bfdbfe;">Peserta: -</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div id="cheatWarningBadge" class="hidden" style="font-size:12px; background:#fef3c7; color:#92400e; font-weight:700; padding:6px 12px; border-radius:8px;">
+          <i class="fa-solid fa-triangle-exclamation"></i> Peringatan Pindah Tab: <span id="cheatBadgeCount">0</span>x
         </div>
-        <div id="autoSaveIndicator" style="font-size:12px; background:rgba(255,255,255,0.16); padding:6px 12px; border-radius:6px;">
-          <i class="fa-solid fa-cloud-check"></i> Tersimpan Otomatis
+        <div id="autoSaveIndicator" style="font-size:12px; background:rgba(255,255,255,0.14); padding:6px 12px; border-radius:8px;">
+          <i class="fa-solid fa-cloud-check"></i> Jawaban Tersimpan Otomatis
+        </div>
+        <div class="exam-timer-box">
+          <i class="fa-regular fa-clock"></i>
+          <span id="runnerCountdownText">00:00:00</span>
         </div>
       </div>
     </header>
 
-    <!-- Sub-Header Kontrol: Ukuran Font (A- A A+), Nomor Soal, Timer, & Tombol Daftar Soal -->
-    <div class="tka-exam-subheader">
-      <div style="display:flex; align-items:center; gap:14px;">
-        <span id="runnerQNumberBadge" style="background:var(--tka-blue); color:#fff; font-weight:800; font-size:13.5px; padding:6px 14px; border-radius:6px;">
-          SOAL NO. 1
-        </span>
-        <div class="tka-font-controls">
-          <span>Ukuran font soal:</span>
-          <button type="button" class="tka-font-btn" onclick="changeTkaFontSize(-1)">A-</button>
-          <button type="button" class="tka-font-btn active" onclick="changeTkaFontSize(0)">A</button>
-          <button type="button" class="tka-font-btn" onclick="changeTkaFontSize(1)">A+</button>
-        </div>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:12px;">
-        <div class="tka-timer-pill">
-          <span class="tka-timer-label">Sisa Waktu</span>
-          <span id="runnerCountdownText" class="tka-timer-value">00:00:00</span>
-        </div>
-        <button type="button" class="btn btn-primary" style="background:var(--tka-blue); border-radius:6px; padding:8px 16px;" onclick="toggleTkaQuestionDrawer(true)">
-          <i class="fa-solid fa-grip"></i> Daftar Soal
-        </button>
-      </div>
-    </div>
-
-    <!-- Area Panggung Soal Utama -->
-    <main class="tka-main-stage">
-      <div class="tka-question-card" id="tkaQuestionContainer">
-        <div style="margin-bottom:14px;">
-          <span class="badge badge-gray" id="runnerQTypeBadge" style="font-size:11.5px;">PILIHAN GANDA</span>
+    <div class="exam-body">
+      <!-- Panggung Soal Aktif -->
+      <div class="question-stage">
+        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px;">
+          <div>
+            <span class="badge badge-blue" id="runnerQNumberBadge" style="font-size:14px; padding:6px 14px;">SOAL NO. 1</span>
+            <span class="badge badge-gray" id="runnerQTypeBadge" style="margin-left:8px;">PILIHAN GANDA</span>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:var(--warning-light); color:var(--warning); padding:6px 12px; border-radius:8px; font-weight:700; font-size:12.5px;">
+            <input type="checkbox" id="runnerDoubtCheckbox" onchange="handleToggleDoubtCurrentQuestion()">
+            <i class="fa-solid fa-flag"></i> Tandai Ragu-Ragu
+          </label>
         </div>
 
         <!-- Teks & Gambar Soal -->
-        <div id="runnerQuestionText" style="font-size:16px; line-height:1.75; margin-bottom:16px; white-space:pre-line; color:#0f172a;"></div>
+        <div id="runnerQuestionText" style="font-size:15.5px; line-height:1.7; margin-bottom:16px; white-space:pre-line;"></div>
         <div id="runnerQuestionImageBox" style="margin-bottom:18px;"></div>
 
-        <!-- Area Interaksi Jawaban -->
+        <!-- Area Interaksi Jawaban (PG / PGK / Menjodohkan / Benar-Salah) -->
         <div id="runnerAnswerOptionsArea"></div>
-      </div>
-    </main>
 
-    <!-- Footer Fixed 3 Tombol Ikonik TKA -->
-    <footer class="tka-exam-footer">
-      <button type="button" id="btnPrevQuestion" class="tka-btn-prev" onclick="navigateExamQuestion(-1)">
-        <i class="fa-solid fa-chevron-left"></i> Soal Sebelumnya
-      </button>
-
-      <label class="tka-btn-doubt" style="margin:0;">
-        <input type="checkbox" id="runnerDoubtCheckbox" onchange="handleToggleDoubtCurrentQuestion()" style="width:16px; height:16px; accent-color:#fff; cursor:pointer;">
-        <span>Ragu-ragu</span>
-      </label>
-
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button type="button" id="btnNextQuestion" class="tka-btn-next" onclick="navigateExamQuestion(1)">
-          Soal Berikutnya <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <button type="button" id="btnRunnerFinishExam" class="tka-btn-finish hidden" onclick="confirmFinishExam()">
-          <i class="fa-solid fa-check-circle"></i> Selesai Ujian
-        </button>
-      </div>
-    </footer>
-
-    <!-- Drawer Geser Kanan: Daftar Soal (Khas Pusmendik) -->
-    <div id="tkaQuestionDrawer" class="tka-drawer-backdrop hidden" onclick="if(event.target===this) toggleTkaQuestionDrawer(false)">
-      <div class="tka-drawer-panel">
-        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;">
-          <h3 style="font-size:16px; font-weight:800; color:#0f172a;"><i class="fa-solid fa-grip"></i> Daftar Soal</h3>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleTkaQuestionDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div class="tka-q-grid" id="runnerNavGrid"></div>
-
-        <div style="font-size:12px; color:#475569; display:flex; flex-direction:column; gap:6px; margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0;">
-          <div><span style="display:inline-block; width:14px; height:14px; background:#0f172a; border-radius:3px; margin-right:8px; vertical-align:middle;"></span> Hitam: Sudah Dijawab</div>
-          <div><span style="display:inline-block; width:14px; height:14px; background:var(--tka-yellow); border-radius:3px; margin-right:8px; vertical-align:middle;"></span> Kuning: Ragu-Ragu</div>
-          <div><span style="display:inline-block; width:14px; height:14px; background:#fff; border:2px solid #94a3b8; border-radius:3px; margin-right:8px; vertical-align:middle;"></span> Putih: Belum Dijawab</div>
+        <!-- Navigasi Bawah Soal -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:28px; padding-top:18px; border-top:1px solid var(--border);">
+          <button id="btnPrevQuestion" class="btn btn-outline" onclick="navigateExamQuestion(-1)">
+            <i class="fa-solid fa-arrow-left"></i> Soal Sebelumnya
+          </button>
+          <button id="btnNextQuestion" class="btn btn-primary" onclick="navigateExamQuestion(1)">
+            Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
+          </button>
         </div>
       </div>
+
+      <!-- Panel Navigasi Nomor Soal -->
+      <aside class="question-nav-panel">
+        <div style="font-weight:800; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+          <i class="fa-solid fa-grip"></i> Navigasi Nomor Soal
+        </div>
+
+        <div class="q-number-grid" id="runnerNavGrid"></div>
+
+        <div style="font-size:12px; color:var(--text-muted); display:flex; flex-direction:column; gap:6px; margin:14px 0; padding-top:10px; border-top:1px solid var(--border);">
+          <div><span style="display:inline-block; width:12px; height:12px; background:var(--success); border-radius:3px; margin-right:6px;"></span> Hijau: Sudah Dijawab</div>
+          <div><span style="display:inline-block; width:12px; height:12px; background:var(--warning); border-radius:3px; margin-right:6px;"></span> Kuning: Ragu-Ragu</div>
+          <div><span style="display:inline-block; width:12px; height:12px; background:#fff; border:2px solid #cbd5e1; border-radius:3px; margin-right:6px;"></span> Putih: Belum Dijawab</div>
+        </div>
+
+        <button id="btnRunnerFinishExam" class="btn btn-success btn-block" style="padding:12px; font-weight:800; margin-top:10px;" onclick="confirmFinishExam()">
+          <i class="fa-solid fa-paper-plane"></i> Selesai & Kumpulkan Ujian
+        </button>
+      </aside>
     </div>
   </div>
 
@@ -2280,8 +2229,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI) ================= */
     const SUPABASE_CONFIG = {
-      URL: 'https://zrqzbqazgrpoorrdqnog.supabase.co',
-      ANON_KEY: 'sb_publishable_P3oUHS5n2GHMLu0sfNI6XQ_bsOJOy0g',
+      URL: 'https://gsjjkaozpqrigrspndoi.supabase.co',
+      ANON_KEY: 'sb_publishable_cfewRt_gx3rqgnyWG45mJg_f497FEn1',
       BUCKET: 'cbt-assets'
     };
 
@@ -4673,7 +4622,7 @@
 
     /* ================= DASHBOARD SISWA & RUANG PENGERJAAN UJIAN ================= */
     async function loadStudentDashboard() {
-      const res = await callBackend('getStudentDashboardBundle', [STATE.token], 'Memuat jadwal tes Anda...');
+      const res = await callBackend('getStudentDashboardBundle', [STATE.token], 'Memuat jadwal ujian Anda...');
       if (!res || !res.success) return;
 
       STATE.settings = res.settings || STATE.settings;
@@ -4681,51 +4630,44 @@
 
       const st = res.student;
       document.getElementById('studentProfileBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${escapeHtml(st.FullName)} (${escapeHtml(st.ClassName)})`;
-      document.getElementById('studentWelcomeTitle').textContent = `Konfirmasi Data Peserta — ${st.FullName}`;
-      document.getElementById('studentWelcomeMeta').textContent = `Pastikan data diri Anda sudah benar sebelum menekan tombol mulai pada paket tes di bawah ini.`;
-
-      // Isi 4 kolom biodata khas Pusmendik
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '-'; };
-      setTxt('tkaCardName', st.FullName);
-      setTxt('tkaCardNis', st.NIS);
-      setTxt('tkaCardClass', st.ClassName);
-      setTxt('tkaCardSchool', STATE.settings.SCHOOL_NAME || 'Sekolah Penyelenggara CBT');
+      document.getElementById('studentWelcomeTitle').textContent = `Selamat Datang, ${st.FullName}!`;
+      document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
       const exams = res.availableExams || [];
       if (exams.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada jadwal tes untuk kelas Anda saat ini.</div>';
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada jadwal ujian untuk kelas Anda saat ini.</div>';
       } else {
         container.innerHTML = exams.map(ex => {
           const canStart = ex.HasActiveAttempt || (ex.IsScheduleOpen && ex.AttemptsUsed < ex.MaxAttempts);
           let actionBtn = '';
           if (ex.HasActiveAttempt) {
-            actionBtn = `<button class="btn btn-warning btn-block" style="border-radius:999px;" onclick="promptStartExam('${ex.ExamID}', false, true)">
-              <i class="fa-solid fa-play"></i> Lanjutkan Tes yang Sedang Berjalan
+            actionBtn = `<button class="btn btn-warning btn-block" onclick="promptStartExam('${ex.ExamID}', false, true)">
+              <i class="fa-solid fa-play"></i> Lanjutkan Ujian yang Sedang Berjalan
             </button>`;
           } else if (canStart) {
-            actionBtn = `<button class="btn btn-primary btn-block" style="background:var(--tka-blue); border-radius:999px;" onclick="promptStartExam('${ex.ExamID}', ${ex.HasToken}, false)">
-              <i class="fa-solid fa-pen-to-square"></i> Mulai Kerjakan Tes
+            actionBtn = `<button class="btn btn-primary btn-block" onclick="promptStartExam('${ex.ExamID}', ${ex.HasToken}, false)">
+              <i class="fa-solid fa-pen-to-square"></i> Mulai Kerjakan Ujian
             </button>`;
           } else {
-            actionBtn = `<button class="btn btn-outline btn-block" style="border-radius:999px;" disabled>
+            actionBtn = `<button class="btn btn-outline btn-block" disabled>
               <i class="fa-solid fa-lock"></i> ${ex.AttemptsUsed >= ex.MaxAttempts ? 'Sudah Selesai Dikerjakan' : 'Belum Dibuka / Jadwal Tutup'}
             </button>`;
           }
 
           return `
-            <div style="border:1.5px solid #cbd5e1; border-radius:8px; padding:18px; background:#fff; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div style="border:1px solid var(--border); border-radius:12px; padding:18px; background:#fff; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                   <span class="badge badge-blue">${escapeHtml(ex.SubjectName)}</span>
                   ${renderExamStatusBadge(ex.Status)}
                 </div>
-                <h3 style="font-size:15.5px; font-weight:800; margin-bottom:8px; color:#0f172a;">${escapeHtml(ex.ExamTitle)}</h3>
-                <div style="font-size:12.5px; color:#475569; display:flex; flex-direction:column; gap:5px;">
-                  <div><i class="fa-regular fa-calendar"></i> Jadwal: <strong>${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</strong></div>
-                  <div><i class="fa-regular fa-clock"></i> Alokasi Waktu: <strong>${ex.DurationMinutes} Menit</strong> • <strong>${ex.QuestionCount} Soal</strong></div>
-                  <div><i class="fa-solid fa-rotate-right"></i> Kesempatan: <strong>${ex.AttemptsUsed} / ${ex.MaxAttempts}</strong></div>
-                  <div style="color:var(--tka-blue-dark); font-weight:600; margin-top:4px;">${escapeHtml(ex.ScheduleMessage)}</div>
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">${escapeHtml(ex.ExamTitle)}</h3>
+                <div style="font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:4px;">
+                  <div><i class="fa-regular fa-calendar"></i> Tanggal: <strong>${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</strong></div>
+                  <div><i class="fa-regular fa-clock"></i> Durasi: <strong>${ex.DurationMinutes} Menit</strong> • Jumlah: <strong>${ex.QuestionCount} Soal</strong></div>
+                  <div><i class="fa-solid fa-rotate-right"></i> Percobaan: <strong>${ex.AttemptsUsed} / ${ex.MaxAttempts}</strong></div>
+                  <div style="color:var(--primary-dark); font-weight:600; margin-top:4px;">${escapeHtml(ex.ScheduleMessage)}</div>
                 </div>
               </div>
               <div>${actionBtn}</div>
@@ -4733,29 +4675,6 @@
           `;
         }).join('');
       }
-
-      const hBody = document.getElementById('studentHistoryTableBody');
-      const history = res.history || [];
-      if (history.length === 0) {
-        hBody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">Belum ada riwayat tes yang diselesaikan.</td></tr>';
-      } else {
-        hBody.innerHTML = history.map(h => `
-          <tr>
-            <td><strong>${escapeHtml(h.ExamTitle)}</strong></td>
-            <td>${escapeHtml(h.SubjectName)}</td>
-            <td>${escapeHtml(h.SubmitTime)}</td>
-            <td>${h.ShowScore ? `${h.CorrectCount} Benar / ${h.WrongCount} Salah` : 'Disembunyikan'}</td>
-            <td><span class="badge badge-blue" style="font-size:13px;">${escapeHtml(String(h.FinalGrade))}</span></td>
-            <td><span class="badge ${h.IsPassed === 'TUNTAS' ? 'badge-green' : 'badge-gray'}">${escapeHtml(String(h.IsPassed))}</span></td>
-            <td>
-              ${(h.ShowScore && h.ShowDiscussion)
-                ? `<button class="btn btn-outline btn-sm" onclick="openParticipantDetailModal('${h.ParticipantID}')"><i class="fa-solid fa-book-open"></i> Lihat Pembahasan</button>`
-                : '<span style="font-size:12px; color:var(--text-muted);">Tidak Tersedia</span>'}
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
 
       // Render Tabel Riwayat Siswa
       const hBody = document.getElementById('studentHistoryTableBody');
@@ -4885,11 +4804,7 @@
       const h = String(Math.floor(sec / 3600)).padStart(2, '0');
       const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
       const s = String(sec % 60).padStart(2, '0');
-      const timerEl = document.getElementById('runnerCountdownText');
-      if (timerEl) {
-        timerEl.textContent = `${h}:${m}:${s}`;
-        timerEl.classList.toggle('danger-blink', !STATE.examRunner.isPreview && sec > 0 && sec <= 300);
-      }
+      document.getElementById('runnerCountdownText').textContent = `${h}:${m}:${s}`;
 
       if (!STATE.examRunner.isPreview && STATE.examRunner.exam) {
         const finBtn = document.getElementById('btnRunnerFinishExam');
@@ -4902,10 +4817,10 @@
             const wm = String(Math.floor(waitSec / 60)).padStart(2, '0');
             const ws = String(waitSec % 60).padStart(2, '0');
             finBtn.disabled = true;
-            finBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Selesai (${wm}:${ws})`;
+            finBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Selesai (Aktif dlm ${wm}:${ws})`;
           } else {
             finBtn.disabled = false;
-            finBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Selesai Ujian';
+            finBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Selesai & Kumpulkan Ujian';
           }
         }
       }
@@ -4918,7 +4833,7 @@
       return true;
     }
 
-	function renderExamNavGrid() {
+    function renderExamNavGrid() {
       const grid = document.getElementById('runnerNavGrid');
       const qs = STATE.examRunner.questions;
       const ansMap = STATE.examRunner.answers;
@@ -4926,12 +4841,12 @@
       grid.innerHTML = qs.map((q, idx) => {
         const st = ansMap[q.QuestionID] || {};
         const answered = isAnswerFilled(st.answer);
-        let cls = 'tka-q-box';
+        let cls = 'q-num-btn';
         if (st.isDoubt) cls += ' doubt';
         else if (answered) cls += ' answered';
         if (idx === STATE.examRunner.currentIndex) cls += ' current';
 
-        return `<button type="button" class="${cls}" onclick="jumpToExamQuestion(${idx}); toggleTkaQuestionDrawer(false);">${idx + 1}</button>`;
+        return `<button type="button" class="${cls}" onclick="jumpToExamQuestion(${idx})">${idx + 1}</button>`;
       }).join('');
     }
 
@@ -4946,7 +4861,7 @@
       jumpToExamQuestion(STATE.examRunner.currentIndex + delta);
     }
 
-function renderCurrentExamQuestion() {
+    function renderCurrentExamQuestion() {
       const idx = STATE.examRunner.currentIndex;
       const qs = STATE.examRunner.questions;
       const q = qs[idx];
@@ -4954,13 +4869,13 @@ function renderCurrentExamQuestion() {
 
       const saved = STATE.examRunner.answers[q.QuestionID] || { answer: null, isDoubt: false };
 
-      document.getElementById('runnerQNumberBadge').textContent = `SOAL NO. ${idx + 1} / ${qs.length}`;
+      document.getElementById('runnerQNumberBadge').textContent = `SOAL NO. ${idx + 1} DARI ${qs.length}`;
       const typeLabels = {
-        PG: 'PILIHAN GANDA',
-        PGK: 'PILIHAN GANDA KOMPLEKS (Pilih lebih dari satu jawaban benar)',
-        MENJODOHKAN: 'MENJODOHKAN',
-        BENAR_SALAH: 'BENAR / SALAH',
-        ESSAY: 'URAIAN / ISIAN'
+        PG: 'PILIHAN GANDA (1 Jawaban Benar)',
+        PGK: 'PILIHAN GANDA KOMPLEKS (Bisa Pilih Lebih dari 1)',
+        MENJODOHKAN: 'MENJODOHKAN PASANGAN',
+        BENAR_SALAH: 'PERNYATAAN BENAR / SALAH',
+        ESSAY: 'SOAL ESSAY / URAIAN (Jawaban Ketik Bebas)'
       };
       document.getElementById('runnerQTypeBadge').textContent = typeLabels[q.QuestionType] || q.QuestionType;
       document.getElementById('runnerDoubtCheckbox').checked = Boolean(saved.isDoubt);
@@ -4970,23 +4885,8 @@ function renderCurrentExamQuestion() {
         ? `<img src="${escapeHtml(q.QuestionImageURL)}" alt="Gambar Soal" class="q-image-preview">`
         : '';
 
-      // Pengaturan 3 tombol footer ala TKA
-      const isFirst = idx === 0;
-      const isLast = idx === qs.length - 1;
-      document.getElementById('btnPrevQuestion').disabled = isFirst;
-
-      const nextBtn = document.getElementById('btnNextQuestion');
-      const finBtn = document.getElementById('btnRunnerFinishExam');
-      if (STATE.examRunner.isPreview) {
-        nextBtn.classList.toggle('hidden', isLast);
-        finBtn.classList.remove('hidden');
-        finBtn.className = 'tka-btn-prev';
-        finBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Tutup Preview';
-      } else {
-        nextBtn.classList.toggle('hidden', isLast);
-        finBtn.classList.toggle('hidden', !isLast);
-        finBtn.className = 'tka-btn-finish';
-      }
+      document.getElementById('btnPrevQuestion').disabled = (idx === 0);
+      document.getElementById('btnNextQuestion').disabled = (idx === qs.length - 1);
 
       const area = document.getElementById('runnerAnswerOptionsArea');
 
@@ -4999,10 +4899,10 @@ function renderCurrentExamQuestion() {
             ? `<img src="${escapeHtml(opt.OptionImageURL)}" class="q-image-preview" style="max-height:180px;">`
             : '';
           return `
-            <div class="tka-option-row ${selected ? 'selected' : ''}" onclick="handleSelectPGAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
-              <div class="tka-opt-circle">${displayLabel}</div>
-              <div style="flex:1; padding-top:3px;">
-                <div>${formatRichText(opt.OptionText)}</div>
+            <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleSelectPGAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
+              <input type="radio" name="runnerPgOpt" ${selected ? 'checked' : ''} style="margin-top:4px; transform:scale(1.2);">
+              <div style="flex:1;">
+                <div><strong>${displayLabel}.</strong> ${formatRichText(opt.OptionText)}</div>
                 ${imgHtml}
               </div>
             </div>
@@ -5018,9 +4918,9 @@ function renderCurrentExamQuestion() {
             ? `<img src="${escapeHtml(opt.OptionImageURL)}" class="q-image-preview" style="max-height:180px;">`
             : '';
           return `
-            <div class="tka-option-row ${selected ? 'selected' : ''}" onclick="handleTogglePGKAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
-              <div class="tka-opt-square">${selected ? '<i class="fa-solid fa-check"></i>' : displayLabel}</div>
-              <div style="flex:1; padding-top:2px;">
+            <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleTogglePGKAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
+              <input type="checkbox" ${selected ? 'checked' : ''} style="margin-top:4px; transform:scale(1.2);">
+              <div style="flex:1;">
                 <div><strong>${displayLabel}.</strong> ${formatRichText(opt.OptionText)}</div>
                 ${imgHtml}
               </div>
@@ -5035,9 +4935,9 @@ function renderCurrentExamQuestion() {
           <div class="table-responsive">
             <table class="data-table">
               <thead>
-                <tr style="background:#eff6ff;">
-                  <th style="width:55%;">Pernyataan</th>
-                  <th>Pasangan Jawaban</th>
+                <tr>
+                  <th style="width:55%;">Pernyataan (Kolom Kiri)</th>
+                  <th>Pilih Pasangan Jawaban yang Sesuai (Kolom Kanan)</th>
                 </tr>
               </thead>
               <tbody>
@@ -5052,7 +4952,7 @@ function renderCurrentExamQuestion() {
                       </td>
                       <td>
                         <select class="form-control" onchange="handleSelectMatchingAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', this.value)">
-                          <option value="">-- Pilih Jawaban --</option>
+                          <option value="">-- Pilih Pasangan Jawaban --</option>
                           ${choices.map(ch => `<option value="${escapeHtml(ch)}" ${chosenVal === ch ? 'selected' : ''}>${escapeHtml(ch)}</option>`).join('')}
                         </select>
                       </td>
@@ -5070,11 +4970,11 @@ function renderCurrentExamQuestion() {
           <div class="table-responsive">
             <table class="data-table">
               <thead>
-                <tr style="background:#eff6ff;">
-                  <th style="width:50px;">No</th>
+                <tr>
+                  <th>No</th>
                   <th>Pernyataan</th>
-                  <th style="width:110px; text-align:center;">Benar</th>
-                  <th style="width:110px; text-align:center;">Salah</th>
+                  <th style="width:120px; text-align:center;">BENAR</th>
+                  <th style="width:120px; text-align:center;">SALAH</th>
                 </tr>
               </thead>
               <tbody>
@@ -5101,19 +5001,22 @@ function renderCurrentExamQuestion() {
       } else if (q.QuestionType === 'ESSAY') {
         const curText = (saved.answer !== null && saved.answer !== undefined) ? String(saved.answer) : '';
         area.innerHTML = `
-          <div style="background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #cbd5e1;">
-            <label style="display:block; font-weight:700; margin-bottom:8px; color:#0f172a;">
-              Ketik Jawaban Anda:
+          <div style="background:#f8fafc; padding:16px; border-radius:10px; border:1px solid var(--border);">
+            <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--primary-dark);">
+              <i class="fa-solid fa-pen-nib"></i> Tuliskan Jawaban Uraian Anda di Bawah Ini:
             </label>
-            <textarea id="runnerEssayTextarea" class="form-control" rows="6" style="font-size:15px; line-height:1.6;"
-              placeholder="Tuliskan jawaban Anda di sini..."
+            <textarea id="runnerEssayTextarea" class="form-control" rows="7" style="font-size:14.5px; line-height:1.6;"
+              placeholder="Ketik jawaban essay Anda secara lengkap dan jelas di sini..."
               oninput="handleInputEssayAnswer('${q.QuestionID}', this.value)"
               onblur="flushEssayAutoSave('${q.QuestionID}')">${escapeHtml(curText)}</textarea>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">
+              * Jawaban Anda tersimpan otomatis ke server beberapa saat setelah Anda mengetik.
+            </div>
           </div>
         `;
       }
-      renderMathJax(document.getElementById('tkaQuestionContainer'));
-    }    }
+      renderMathJax(document.querySelector('.question-stage'));
+    }
 
     function handleSelectPGAnswer(questionId, optionLabel) {
       const cur = STATE.examRunner.answers[questionId] || { answer: null, isDoubt: false };
@@ -5776,29 +5679,923 @@ function renderCurrentExamQuestion() {
     }
 
   </script>
-  /* ================= KONTROL KHAS TKA: UKURAN FONT & DRAWER DAFTAR SOAL ================= */
-    let _tkaFontScale = 16; // default 16px
+  <!-- =====================================================================
+     ADD-ON BERITA ACARA UJIAN (PLUG & PLAY TANPA MENGUBAH KODE LAMA)
+     ===================================================================== -->
+<script>
+(function () {
+  let _baState = {
+    exam: null,
+    settings: null,
+    autoStats: null,
+    report: null,
+    absentList: []
+  };
 
-    function changeTkaFontSize(delta) {
-      if (delta === 0) {
-        _tkaFontScale = 16;
-      } else {
-        _tkaFontScale = Math.min(22, Math.max(13, _tkaFontScale + (delta * 2)));
+  function formatIndoDateParts(dateStr) {
+    const hariArr = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const bulanArr = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
+      return { hari: '-', tanggal: '-', bulan: '-', tahun: '-', lengkap: dateStr || '-' };
+    }
+    const [y, m, d] = dateStr.substring(0, 10).split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return {
+      hari: hariArr[dt.getDay()],
+      tanggal: String(d),
+      bulan: bulanArr[m - 1],
+      tahun: String(y),
+      lengkap: `${d} ${bulanArr[m - 1]} ${y}`
+    };
+  }
+
+  function initBeritaAcaraUI() {
+    const tabPrint = document.getElementById('tabPrintAdmin');
+    if (!tabPrint || document.getElementById('cardBeritaAcaraTrigger')) return;
+
+    const formGrid = tabPrint.querySelector('.form-grid.no-print');
+    const previewWrapper = document.getElementById('printPreviewWrapper');
+    if (!formGrid || !previewWrapper) return;
+
+    // 1. Tambah Kartu ke-3 di samping Kartu Peserta & Daftar Hadir
+    const baCard = document.createElement('div');
+    baCard.id = 'cardBeritaAcaraTrigger';
+    baCard.className = 'card';
+    baCard.innerHTML = `
+      <div class="card-title" style="margin-bottom:14px;">
+        <i class="fa-solid fa-file-signature" style="color:var(--warning);"></i> Cetak Berita Acara Ujian
+      </div>
+      <div class="form-group">
+        <label>Pilih Jadwal Ujian</label>
+        <select id="printBaExamSelect" class="form-control">
+          <option value="">-- Pilih Jadwal Ujian --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pilih Kelas (Opsional)</label>
+        <select id="printBaClassSelect" class="form-control">
+          <option value="">-- Semua Kelas Peserta --</option>
+        </select>
+      </div>
+      <button class="btn btn-warning btn-block" onclick="generateBeritaAcaraPreview()">
+        <i class="fa-solid fa-eye"></i> Tampilkan &amp; Isi Berita Acara
+      </button>
+    `;
+    formGrid.appendChild(baCard);
+
+    // 2. Tambah Box Form Editor Berita Acara (Otomatis sembunyi saat dicetak)
+    const editorBox = document.createElement('div');
+    editorBox.id = 'beritaAcaraEditorBox';
+    editorBox.className = 'card no-print hidden';
+    editorBox.style.borderLeft = '4px solid var(--warning)';
+    tabPrint.insertBefore(editorBox, previewWrapper);
+
+    // 3. Sinkronisasi otomatis opsi dropdown ujian & kelas dari dropdown Daftar Hadir
+    const syncOptions = () => {
+      const srcEx = document.getElementById('printAttExamSelect');
+      const dstEx = document.getElementById('printBaExamSelect');
+      if (srcEx && dstEx) {
+        const cur = dstEx.value;
+        dstEx.innerHTML = srcEx.innerHTML;
+        if (cur) dstEx.value = cur;
       }
-      const qText = document.getElementById('runnerQuestionText');
-      const optArea = document.getElementById('runnerAnswerOptionsArea');
-      if (qText) qText.style.fontSize = _tkaFontScale + 'px';
-      if (optArea) optArea.style.fontSize = (_tkaFontScale - 1) + 'px';
+      const srcCls = document.getElementById('printAttClassSelect');
+      const dstCls = document.getElementById('printBaClassSelect');
+      if (srcCls && dstCls) {
+        const cur = dstCls.value;
+        dstCls.innerHTML = srcCls.innerHTML.replace('-- Semua Kelas --', '-- Semua Kelas Peserta --');
+        if (cur) dstCls.value = cur;
+      }
+    };
 
-      document.querySelectorAll('.tka-font-btn').forEach((btn, i) => {
-        btn.classList.toggle('active', (delta < 0 && i === 0) || (delta === 0 && i === 1) || (delta > 0 && i === 2));
+    syncOptions();
+    const srcExEl = document.getElementById('printAttExamSelect');
+    if (srcExEl) {
+      new MutationObserver(syncOptions).observe(srcExEl, { childList: true });
+    }
+
+    // Sembunyikan form Berita Acara jika user beralih ke preview Kartu Peserta / Daftar Hadir
+    formGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (btn && !baCard.contains(btn)) {
+        editorBox.classList.add('hidden');
+      }
+    });
+  }
+
+  window.generateBeritaAcaraPreview = async function () {
+    const examId = document.getElementById('printBaExamSelect').value;
+    const classId = document.getElementById('printBaClassSelect').value;
+    if (!examId) {
+      showToast('Pilih jadwal ujian terlebih dahulu.', 'warning');
+      return;
+    }
+
+    showLoading('Memuat data kehadiran & Berita Acara...');
+    try {
+      const sb = getSupabaseClient();
+      const { data, error } = await sb.rpc('cbt_berita_acara_api', {
+        p_action: 'getBeritaAcaraData',
+        p_args: [STATE.token, examId]
       });
+      hideLoading();
+
+      if (error) throw new Error(error.message);
+      if (!data || !data.success) {
+        showToast((data && data.message) || 'Gagal memuat data Berita Acara.', 'error');
+        return;
+      }
+
+      _baState.exam = data.exam;
+      _baState.settings = data.settings || STATE.settings || {};
+      _baState.autoStats = data.autoStats || {};
+      _baState.report = data.report || null;
+
+      // Hitung jumlah peserta (mendukung filter per kelas maupun semua kelas)
+      let expCount = _baState.autoStats.expectedCount || 0;
+      let absList = _baState.autoStats.absentStudents || [];
+      let preCount = _baState.autoStats.presentCount || 0;
+
+      if (classId && Array.isArray(STATE.master.students)) {
+        const classStudents = STATE.master.students.filter(s => String(s.ClassID) === String(classId));
+        expCount = classStudents.length;
+        absList = absList.filter(a => String(a.ClassID) === String(classId));
+        preCount = Math.max(0, expCount - absList.length);
+      }
+
+      _baState.absentList = absList;
+
+      const rep = _baState.report || {};
+      const defaultProctor = rep.ProctorName || (STATE.session && STATE.session.FullName) || '';
+      const defaultIncident = rep.IncidentNotes || (
+        (_baState.autoStats.cheatCount || 0) > 0
+          ? `Pelaksanaan ujian berjalan tertib. Tercatat ${_baState.autoStats.cheatCount} kali peringatan perpindahan tab browser pada sistem monitoring.`
+          : 'Pelaksanaan ujian berjalan dengan tertib, aman, dan lancar.'
+      );
+      const absentTextDefault = absList.length > 0
+        ? absList.map((s, i) => `${i + 1}. ${s.FullName} (NIS: ${s.NIS} - ${s.ClassName})`).join('\n')
+        : 'Tidak ada (Semua peserta hadir)';
+
+      const editorBox = document.getElementById('beritaAcaraEditorBox');
+      editorBox.innerHTML = `
+        <div class="card-header">
+          <div class="card-title"><i class="fa-solid fa-pen-to-square" style="color:var(--warning);"></i> Lengkapi Data Berita Acara Pelaksanaan Ujian</div>
+          <button class="btn btn-success btn-sm" onclick="saveBeritaAcaraToServer()">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Berita Acara
+          </button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ruang / Lab Ujian</label>
+            <input type="text" id="baInputRoom" class="form-control" value="${escapeHtml(rep.RoomName || 'Ruang CBT 1')}" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>Nama Pengawas Ruang</label>
+            <input type="text" id="baInputProctor" class="form-control" value="${escapeHtml(defaultProctor)}" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>NIP Pengawas Ruang</label>
+            <input type="text" id="baInputProctorNip" class="form-control" value="${escapeHtml(rep.ProctorNIP || '')}" placeholder="Opsional" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>Nama Proktor / Teknisi</label>
+            <input type="text" id="baInputTech" class="form-control" value="${escapeHtml(rep.TechnicianName || '')}" placeholder="Opsional" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>NIP Proktor / Teknisi</label>
+            <input type="text" id="baInputTechNip" class="form-control" value="${escapeHtml(rep.TechnicianNIP || '')}" placeholder="Opsional" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Peserta Seharusnya</label>
+            <input type="number" id="baInputExpected" class="form-control" value="${rep.ExpectedCount ?? expCount}" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Peserta Hadir</label>
+            <input type="number" id="baInputPresent" class="form-control" value="${rep.PresentCount ?? preCount}" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Peserta Tidak Hadir</label>
+            <input type="number" id="baInputAbsent" class="form-control" value="${rep.AbsentCount ?? absList.length}" oninput="updateBeritaAcaraPreviewLive()">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Daftar Peserta Tidak Hadir (Otomatis dari Sistem)</label>
+            <textarea id="baInputAbsentText" class="form-control" rows="3" oninput="updateBeritaAcaraPreviewLive()">${escapeHtml(absentTextDefault)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>Catatan Kejadian Selama Ujian Berlangsung</label>
+            <textarea id="baInputIncident" class="form-control" rows="3" oninput="updateBeritaAcaraPreviewLive()">${escapeHtml(defaultIncident)}</textarea>
+          </div>
+        </div>
+      `;
+      editorBox.classList.remove('hidden');
+
+      updateBeritaAcaraPreviewLive();
+      document.getElementById('printPreviewWrapper').classList.remove('hidden');
+      editorBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      hideLoading();
+      showToast(err.message || 'Terjadi kesalahan saat memuat Berita Acara.', 'error');
+    }
+  };
+
+  window.updateBeritaAcaraPreviewLive = function () {
+    const ex = _baState.exam;
+    if (!ex) return;
+
+    const s = _baState.settings || {};
+    const tz = s.TIMEZONE || 'WIB';
+    const dParts = formatIndoDateParts(ex.ExamDate);
+
+    const room = document.getElementById('baInputRoom').value.trim() || '-';
+    const proctor = document.getElementById('baInputProctor').value.trim() || '________________________';
+    const proctorNip = document.getElementById('baInputProctorNip').value.trim() || '-';
+    const tech = document.getElementById('baInputTech').value.trim() || '________________________';
+    const techNip = document.getElementById('baInputTechNip').value.trim() || '-';
+    const expCnt = document.getElementById('baInputExpected').value || '0';
+    const preCnt = document.getElementById('baInputPresent').value || '0';
+    const absCnt = document.getElementById('baInputAbsent').value || '0';
+    const absentText = document.getElementById('baInputAbsentText').value.trim() || '-';
+    const incidentText = document.getElementById('baInputIncident').value.trim() || '-';
+
+    document.getElementById('printArea').innerHTML = `
+      <div style="font-family:'Times New Roman', serif; color:#000; padding:10px 18px; line-height:1.55;">
+        <!-- KOP SURAT -->
+        <div style="display:flex; align-items:center; justify-content:center; gap:14px; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:16px;">
+          <img src="${escapeHtml(s.SCHOOL_LOGO || '')}" style="width:60px; height:60px; object-fit:contain;">
+          <div style="text-align:center;">
+            <div style="font-size:16px; font-weight:bold; text-transform:uppercase;">${escapeHtml(s.SCHOOL_NAME || '')}</div>
+            <div style="font-size:12px;">${escapeHtml(s.SCHOOL_ADDRESS || '')}</div>
+            <div style="font-size:12px; font-weight:bold;">Tahun Pelajaran ${escapeHtml(s.ACADEMIC_YEAR || '')} • Semester ${escapeHtml(s.SEMESTER || '')}</div>
+          </div>
+        </div>
+
+        <!-- JUDUL DOKUMEN -->
+        <div style="text-align:center; margin-bottom:18px;">
+          <div style="font-size:15px; font-weight:bold; text-decoration:underline;">BERITA ACARA PELAKSANAAN UJIAN BERBASIS KOMPUTER (CBT)</div>
+        </div>
+
+        <!-- NARASI PEMBUKA -->
+        <p style="text-align:justify; font-size:13px; margin-bottom:12px;">
+          Pada hari ini <strong>${escapeHtml(dParts.hari)}</strong> tanggal <strong>${escapeHtml(dParts.tanggal)}</strong> bulan <strong>${escapeHtml(dParts.bulan)}</strong> tahun <strong>${escapeHtml(dParts.tahun)}</strong>, telah diselenggarakan Ujian Berbasis Komputer (CBT) mulai pukul <strong>${escapeHtml(ex.StartTime)}</strong> sampai dengan pukul <strong>${escapeHtml(ex.EndTime)} ${escapeHtml(tz)}</strong> bertempat di <strong>${escapeHtml(room)}</strong> dengan rincian sebagai berikut:
+        </p>
+
+        <!-- TABEL RINCIAN PELAKSANAAN -->
+        <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:14px;">
+          <tr>
+            <td style="width:230px; padding:4px 6px;">1. Mata Pelajaran</td>
+            <td style="width:15px; padding:4px 0;">:</td>
+            <td style="padding:4px 6px;"><strong>${escapeHtml(ex.SubjectName)}</strong></td>
+          </tr>
+          <tr>
+            <td style="padding:4px 6px;">2. Nama Ujian</td>
+            <td style="padding:4px 0;">:</td>
+            <td style="padding:4px 6px;">${escapeHtml(ex.ExamTitle)}</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 6px;">3. Ruang Pelaksanaan</td>
+            <td style="padding:4px 0;">:</td>
+            <td style="padding:4px 6px;">${escapeHtml(room)}</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 6px;">4. Jumlah Peserta Seharusnya</td>
+            <td style="padding:4px 0;">:</td>
+            <td style="padding:4px 6px;"><strong>${escapeHtml(expCnt)}</strong> orang</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 6px;">5. Jumlah Peserta Hadir</td>
+            <td style="padding:4px 0;">:</td>
+            <td style="padding:4px 6px;"><strong>${escapeHtml(preCnt)}</strong> orang</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 6px;">6. Jumlah Peserta Tidak Hadir</td>
+            <td style="padding:4px 0;">:</td>
+            <td style="padding:4px 6px;"><strong>${escapeHtml(absCnt)}</strong> orang</td>
+          </tr>
+        </table>
+
+        <!-- DAFTAR PESERTA TIDAK HADIR -->
+        <div style="font-size:13px; margin-bottom:12px;">
+          <div style="font-weight:bold; margin-bottom:4px;">Daftar Peserta Tidak Hadir:</div>
+          <div style="border:1px solid #000; padding:8px 10px; min-height:46px; white-space:pre-line; font-size:12.5px;">${escapeHtml(absentText)}</div>
+        </div>
+
+        <!-- CATATAN KEJADIAN -->
+        <div style="font-size:13px; margin-bottom:16px;">
+          <div style="font-weight:bold; margin-bottom:4px;">Catatan Kejadian Selama Ujian Berlangsung:</div>
+          <div style="border:1px solid #000; padding:8px 10px; min-height:54px; white-space:pre-line; font-size:12.5px;">${escapeHtml(incidentText)}</div>
+        </div>
+
+        <p style="font-size:13px; margin-bottom:22px;">
+          Demikian Berita Acara ini dibuat dengan sesungguhnya untuk dapat dipergunakan sebagaimana mestinya.
+        </p>
+
+        <!-- TANDA TANGAN 3 PIHAK -->
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; page-break-inside:avoid; margin-top:14px;">
+          <div style="text-align:center; width:31%;">
+            <div>Proktor / Teknisi,</div>
+            <div style="height:62px;"></div>
+            <div><strong>${escapeHtml(tech)}</strong></div>
+            <div>NIP. ${escapeHtml(techNip)}</div>
+          </div>
+          <div style="text-align:center; width:31%;">
+            <div>Pengawas Ruang,</div>
+            <div style="height:62px;"></div>
+            <div><strong>${escapeHtml(proctor)}</strong></div>
+            <div>NIP. ${escapeHtml(proctorNip)}</div>
+          </div>
+          <div style="text-align:center; width:33%;">
+            <div>Mengetahui,<br>Kepala Sekolah,</div>
+            <div style="height:46px;"></div>
+            <div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div>
+            <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  window.saveBeritaAcaraToServer = async function () {
+    if (!_baState.exam) return;
+    const payload = {
+      ExamID: _baState.exam.ExamID,
+      RoomName: document.getElementById('baInputRoom').value.trim(),
+      ProctorName: document.getElementById('baInputProctor').value.trim(),
+      ProctorNIP: document.getElementById('baInputProctorNip').value.trim(),
+      TechnicianName: document.getElementById('baInputTech').value.trim(),
+      TechnicianNIP: document.getElementById('baInputTechNip').value.trim(),
+      ExpectedCount: parseInt(document.getElementById('baInputExpected').value, 10) || 0,
+      PresentCount: parseInt(document.getElementById('baInputPresent').value, 10) || 0,
+      AbsentCount: parseInt(document.getElementById('baInputAbsent').value, 10) || 0,
+      AbsentStudents: _baState.absentList || [],
+      IncidentNotes: document.getElementById('baInputIncident').value.trim()
+    };
+
+    showLoading('Menyimpan Berita Acara ke database...');
+    try {
+      const sb = getSupabaseClient();
+      const { data, error } = await sb.rpc('cbt_berita_acara_api', {
+        p_action: 'saveBeritaAcara',
+        p_args: [STATE.token, payload]
+      });
+      hideLoading();
+
+      if (error) throw new Error(error.message);
+      if (data && data.success) {
+        showToast(data.message, 'success');
+      } else {
+        showToast((data && data.message) || 'Gagal menyimpan Berita Acara.', 'error');
+      }
+    } catch (err) {
+      hideLoading();
+      showToast(err.message || 'Gagal menyimpan Berita Acara.', 'error');
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBeritaAcaraUI);
+  } else {
+    initBeritaAcaraUI();
+  }
+})();
+</script>
+<!-- =====================================================================
+     FITUR TAMBAHAN: KAMERA PENGAWAS UJIAN (PROCTORING) — NON-DESTRUCTIVE
+     ===================================================================== -->
+<style>
+  /* Widget Kamera Pojok Kiri Atas */
+  #cbtProctorCameraWidget {
+    position: fixed;
+    top: 74px;
+    left: 16px;
+    z-index: 9500;
+    background: #0f172a;
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+    width: 210px;
+    transition: all 0.25s ease;
+    color: #fff;
+  }
+  #cbtProctorCameraWidget.minimized {
+    width: auto;
+    border-radius: 999px;
+  }
+  .proctor-cam-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #1e3a8a;
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+  }
+  .proctor-cam-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+    animation: pulseCam 1.4s infinite;
+  }
+  @keyframes pulseCam {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  .proctor-cam-toggle-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .proctor-cam-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  #cbtProctorVideoWrap {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    background: #000;
+  }
+  #cbtProctorCameraWidget.minimized #cbtProctorVideoWrap {
+    display: none;
+  }
+  #cbtProctorVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Efek cermin natural */
+    display: block;
+  }
+  .proctor-cam-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    color: #e2e8f0;
+  }
+
+  /* Pop-Up Modal Izin Kamera */
+  #cbtCameraPermissionModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 99990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .cam-modal-card {
+    background: #fff;
+    max-width: 440px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    color: #0f172a;
+  }
+</style>
+
+<!-- WIDGET KAMERA MELAYANG POJOK KIRI ATAS -->
+<div id="cbtProctorCameraWidget" class="hidden">
+  <div class="proctor-cam-header">
+    <div style="display:flex; align-items:center; gap:6px;">
+      <span class="proctor-cam-dot" id="proctorCamStatusDot"></span>
+      <span id="proctorCamHeaderTitle">Kamera Aktif</span>
+    </div>
+    <button type="button" class="proctor-cam-toggle-btn" id="btnToggleProctorCam" onclick="toggleProctorCameraVisibility()" title="Sembunyikan / Tampilkan Kamera">
+      <i class="fa-solid fa-eye-slash"></i> Sembunyikan
+    </button>
+  </div>
+  <div id="cbtProctorVideoWrap">
+    <video id="cbtProctorVideo" autoplay playsinline muted></video>
+    <div class="proctor-cam-badge"><i class="fa-solid fa-shield-halved"></i> Pengawasan CBT</div>
+  </div>
+</div>
+
+<!-- POP-UP IZIN KAMERA (MUNCUL OTOMATIS SAAT UJIAN DIMULAI / JIKA DIBLOKIR BROWSER) -->
+<div id="cbtCameraPermissionModal" class="hidden">
+  <div class="cam-modal-card">
+    <div style="width:64px; height:64px; border-radius:50%; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 14px;">
+      <i class="fa-solid fa-video"></i>
+    </div>
+    <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">Aktivasi Kamera Pengawas Ujian</h3>
+    <p id="cbtCamModalDesc" style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:18px;">
+      Sistem ujian mewajibkan kamera aktif selama pengerjaan berlangsung untuk mencegah kecurangan. Klik tombol di bawah lalu pilih <strong>Izinkan (Allow)</strong> pada pop-up browser.
+    </p>
+    <div id="cbtCamBlockedGuide" class="hidden" style="background:#fee2e2; border:1px solid #fecaca; color:#991b1b; padding:12px; border-radius:10px; font-size:12px; text-align:left; margin-bottom:16px;">
+      <strong><i class="fa-solid fa-circle-exclamation"></i> Kamera Terblokir oleh Browser:</strong>
+      <ol style="padding-left:18px; margin-top:6px; line-height:1.5;">
+        <li>Klik ikon <strong>Gembok / Pengaturan Situs</strong> di sebelah kiri alamat URL browser (atas).</li>
+        <li>Ubah izin <strong>Kamera (Camera)</strong> menjadi <strong>Izinkan (Allow)</strong>.</li>
+        <li>Klik tombol <strong>Coba Aktifkan Kamera Lagi</strong> di bawah ini.</li>
+      </ol>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" style="padding:12px; font-size:14.5px;" onclick="requestProctorCameraStream()">
+      <i class="fa-solid fa-camera"></i> Izinkan & Aktifkan Kamera Sekarang
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let _proctorStream = null;
+    let _proctorMonitorTimer = null;
+    let _isProctorMinimized = false;
+
+    // 1. Fungsi meminta & menyalakan kamera
+    window.requestProctorCameraStream = async function () {
+      const modal = document.getElementById('cbtCameraPermissionModal');
+      const blockedGuide = document.getElementById('cbtCamBlockedGuide');
+      const widget = document.getElementById('cbtProctorCameraWidget');
+      const videoEl = document.getElementById('cbtProctorVideo');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Browser atau koneksi (non-HTTPS) tidak mendukung akses kamera.', 'warning');
+        modal.classList.add('hidden');
+        return;
+      }
+
+      try {
+        // Hentikan stream lama jika ada
+        if (_proctorStream) {
+          _proctorStream.getTracks().forEach(t => t.stop());
+        }
+
+        _proctorStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 320 }, height: { ideal: 240 }, facingMode: 'user' },
+          audio: false
+        });
+
+        videoEl.srcObject = _proctorStream;
+        await videoEl.play();
+
+        // Sembunyikan pop-up izin & tampilkan widget pojok kiri atas
+        modal.classList.add('hidden');
+        blockedGuide.classList.add('hidden');
+        widget.classList.remove('hidden');
+
+        // Pantau jika siswa mematikan/mencabut izin kamera saat ujian berlangsung
+        const videoTrack = _proctorStream.getVideoTracks()[0];
+        if (videoTrack) {
+          videoTrack.onended = function () {
+            handleCameraInterrupted();
+          };
+        }
+
+        if (_proctorMonitorTimer) clearInterval(_proctorMonitorTimer);
+        _proctorMonitorTimer = setInterval(() => {
+          const runnerVisible = !document.getElementById('examRunnerView').classList.contains('hidden');
+          if (!runnerVisible || STATE.examRunner.isPreview) return;
+
+          const tracks = _proctorStream ? _proctorStream.getVideoTracks() : [];
+          if (!tracks.length || tracks[0].readyState !== 'live' || !tracks[0].enabled) {
+            handleCameraInterrupted();
+          }
+        }, 3000);
+
+        showToast('Kamera pengawas aktif di pojok kiri atas.', 'success');
+      } catch (err) {
+        // Jika browser memblokir otomatis, tampilkan pop-up panduan buka blokir
+        modal.classList.remove('hidden');
+        blockedGuide.classList.remove('hidden');
+        showToast('Akses kamera ditolak/diblokir browser. Harap izinkan kamera untuk melanjutkan.', 'error');
+      }
+    };
+
+    // 2. Tangani jika kamera dimatikan di tengah ujian
+    function handleCameraInterrupted() {
+      const runnerVisible = !document.getElementById('examRunnerView').classList.contains('hidden');
+      if (!runnerVisible || STATE.examRunner.isPreview) return;
+
+      document.getElementById('cbtCameraPermissionModal').classList.remove('hidden');
+      document.getElementById('cbtCamBlockedGuide').classList.remove('hidden');
+
+      if (typeof handleExamCheatEvent === 'function') {
+        handleExamCheatEvent('KAMERA_DIMATIKAN_ATAU_DIBLOKIR');
+      }
     }
 
-    function toggleTkaQuestionDrawer(show) {
-      const drawer = document.getElementById('tkaQuestionDrawer');
-      if (!drawer) return;
-      drawer.classList.toggle('hidden', !show);
+    // 3. Tombol Sembunyikan / Tampilkan kamera di pojok kiri atas
+    window.toggleProctorCameraVisibility = function () {
+      const widget = document.getElementById('cbtProctorCameraWidget');
+      const btn = document.getElementById('btnToggleProctorCam');
+      const title = document.getElementById('proctorCamHeaderTitle');
+
+      _isProctorMinimized = !_isProctorMinimized;
+      widget.classList.toggle('minimized', _isProctorMinimized);
+
+      if (_isProctorMinimized) {
+        title.textContent = 'Kamera';
+        btn.innerHTML = '<i class="fa-solid fa-eye"></i> Tampilkan';
+      } else {
+        title.textContent = 'Kamera Aktif';
+        btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Sembunyikan';
+      }
+    };
+
+    // 4. Matikan kamera saat ujian selesai atau logout
+    window.stopProctorCameraStream = function () {
+      if (_proctorMonitorTimer) {
+        clearInterval(_proctorMonitorTimer);
+        _proctorMonitorTimer = null;
+      }
+      if (_proctorStream) {
+        _proctorStream.getTracks().forEach(t => t.stop());
+        _proctorStream = null;
+      }
+      document.getElementById('cbtProctorCameraWidget').classList.add('hidden');
+      document.getElementById('cbtCameraPermissionModal').classList.add('hidden');
+    };
+
+    // 5. Hook ke fungsi launchExamSession tanpa mengubah kode asli
+    const _origLaunchExamSession = window.launchExamSession;
+    if (typeof _origLaunchExamSession === 'function') {
+      window.launchExamSession = async function (examId, examToken) {
+        await _origLaunchExamSession.apply(this, arguments);
+        const runnerVisible = !document.getElementById('examRunnerView').classList.contains('hidden');
+        if (runnerVisible && !STATE.examRunner.isPreview) {
+          // Langsung memicu pop-up izin kamera otomatis
+          await window.requestProctorCameraStream();
+        }
+      };
     }
+
+    // 6. Hook ke fungsi executeSubmitStudentExam & handleLogout untuk mematikan kamera
+    const _origSubmitExam = window.executeSubmitStudentExam;
+    if (typeof _origSubmitExam === 'function') {
+      window.executeSubmitStudentExam = async function () {
+        const res = await _origSubmitExam.apply(this, arguments);
+        const runnerHidden = document.getElementById('examRunnerView').classList.contains('hidden');
+        if (runnerHidden) {
+          window.stopProctorCameraStream();
+        }
+        return res;
+      };
+    }
+
+    const _origLogout = window.handleLogout;
+    if (typeof _origLogout === 'function') {
+      window.handleLogout = async function () {
+        window.stopProctorCameraStream();
+        return await _origLogout.apply(this, arguments);
+      };
+    }
+  })();
+</script>
+<!-- =====================================================================
+     FITUR TAMBAHAN: HAPUS RIWAYAT PELANGGARAN DI MENU MONITORING (NON-DESTRUCTIVE)
+     ===================================================================== -->
+<script>
+  (function () {
+    // 1. Panggil RPC Supabase cbt_clear_cheat_logs untuk menghapus riwayat pelanggaran
+    window.handleClearCheatLogs = async function (participantId = '', examId = '', labelName = '') {
+      let confirmMsg = '';
+      if (participantId) {
+        confirmMsg = `Hapus seluruh riwayat pelanggaran pindah tab/kamera milik "${labelName}"?\n\nCatatan: Angka pelanggaran peserta ini akan kembali menjadi 0 (Aman).`;
+      } else if (examId) {
+        confirmMsg = `Hapus SEMUA riwayat pelanggaran pada jadwal ujian yang sedang difilter ini?`;
+      } else {
+        confirmMsg = `Hapus SEMUA riwayat pelanggaran dari seluruh ujian yang tercatat di sistem?`;
+      }
+
+      if (!confirm(confirmMsg)) return;
+
+      showLoading('Menghapus riwayat pelanggaran...');
+      try {
+        const sb = getSupabaseClient();
+        const { data, error } = await sb.rpc('cbt_clear_cheat_logs', {
+          p_token: STATE.token,
+          p_participant_id: participantId || '',
+          p_exam_id: examId || ''
+        });
+        hideLoading();
+
+        if (error) throw new Error(error.message);
+        if (data && data.success) {
+          showToast(data.message, 'success');
+          closeUniversalModal();
+          if (typeof loadMonitoringData === 'function') {
+            await loadMonitoringData();
+          }
+        } else {
+          showToast((data && data.message) ? data.message : 'Gagal menghapus riwayat pelanggaran.', 'error');
+        }
+      } catch (err) {
+        hideLoading();
+        showToast(err.message || 'Terjadi kesalahan saat menghapus riwayat pelanggaran.', 'error');
+      }
+    };
+
+    // 2. Sisipkan tombol "Hapus Semua Pelanggaran" di header tabMonitoring secara otomatis
+    function injectBulkClearCheatButton() {
+      const tabMon = document.getElementById('tabMonitoring');
+      if (!tabMon || document.getElementById('btnBulkClearCheatLogs')) return;
+
+      const headerBtnArea = tabMon.querySelector('.page-header');
+      if (!headerBtnArea) return;
+
+      // Cari tombol "Muat Ulang Monitoring" lalu bungkus bersama tombol hapus massal
+      const reloadBtn = headerBtnArea.querySelector('button[onclick*="loadMonitoringData"]');
+      if (reloadBtn) {
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.flexWrap = 'wrap';
+        wrapper.style.gap = '10px';
+
+        const bulkDelBtn = document.createElement('button');
+        bulkDelBtn.id = 'btnBulkClearCheatLogs';
+        bulkDelBtn.type = 'button';
+        bulkDelBtn.className = 'btn btn-danger';
+        bulkDelBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Hapus Semua Pelanggaran';
+        bulkDelBtn.onclick = function () {
+          const selectedExamId = document.getElementById('monitoringExamSelect')
+            ? document.getElementById('monitoringExamSelect').value
+            : '';
+          window.handleClearCheatLogs('', selectedExamId, '');
+        };
+
+        reloadBtn.parentNode.insertBefore(wrapper, reloadBtn);
+        wrapper.appendChild(bulkDelBtn);
+        wrapper.appendChild(reloadBtn);
+      }
+    }
+
+    // 3. Hook fungsi loadMonitoringData agar setiap baris peserta yang melanggar punya tombol Hapus Pelanggaran
+    const _origLoadMonitoringData = window.loadMonitoringData;
+    if (typeof _origLoadMonitoringData === 'function') {
+      window.loadMonitoringData = async function () {
+        injectBulkClearCheatButton();
+        const res = await _origLoadMonitoringData.apply(this, arguments);
+
+        const tbody = document.getElementById('monitoringTableBody');
+        const cache = window._monitoringCache || [];
+        if (!tbody || !cache.length) return res;
+
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((tr, idx) => {
+          const item = cache[idx];
+          if (!item || !item.CheatCount || item.CheatCount <= 0) return;
+
+          const actionCell = tr.lastElementChild;
+          if (!actionCell || actionCell.querySelector('.btn-clear-participant-cheat')) return;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm btn-clear-participant-cheat';
+          delBtn.style.marginLeft = '6px';
+          delBtn.title = 'Hapus Riwayat Pelanggaran Peserta Ini';
+          delBtn.innerHTML = '<i class="fa-solid fa-eraser"></i> Hapus Pelanggaran';
+          delBtn.onclick = function () {
+            window.handleClearCheatLogs(item.ParticipantID, '', item.StudentName);
+          };
+
+          actionCell.appendChild(delBtn);
+        });
+
+        return res;
+      };
+    }
+
+    // 4. Hook modal detail pelanggaran (openCheatLogDetailModal) agar ada tombol hapus langsung di dalam modal
+    const _origOpenCheatModal = window.openCheatLogDetailModal;
+    if (typeof _origOpenCheatModal === 'function') {
+      window.openCheatLogDetailModal = function (idx) {
+        _origOpenCheatModal.apply(this, arguments);
+        const item = (window._monitoringCache || [])[idx];
+        const footer = document.getElementById('universalModalFooter');
+        if (!item || !footer) return;
+
+        const delModalBtn = document.createElement('button');
+        delModalBtn.type = 'button';
+        delModalBtn.className = 'btn btn-danger';
+        delModalBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Hapus Riwayat Pelanggaran Ini';
+        delModalBtn.onclick = function () {
+          window.handleClearCheatLogs(item.ParticipantID, '', item.StudentName);
+        };
+        footer.insertBefore(delModalBtn, footer.firstChild);
+      };
+    }
+
+    // Jalankan injeksi tombol header saat DOM siap
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', injectBulkClearCheatButton);
+    } else {
+      injectBulkClearCheatButton();
+    }
+  })();
+</script>
+<!-- =====================================================================
+     FITUR TAMBAHAN: TOMBOL RESET RIWAYAT UJIAN (FILTER) DI HALAMAN MONITORING
+     ===================================================================== -->
+<script>
+  (function () {
+    // 1. Fungsi eksekusi reset riwayat ujian sesuai filter dropdown monitoringExamSelect
+    window.handleResetFilteredExamHistory = async function () {
+      const selectEl = document.getElementById('monitoringExamSelect');
+      const selectedExamId = selectEl ? selectEl.value : '';
+      const selectedExamLabel = (selectEl && selectEl.selectedIndex > 0)
+        ? selectEl.options[selectEl.selectedIndex].text
+        : 'SEMUA UJIAN';
+
+      const confirmText = selectedExamId
+        ? `PERINGATAN: Anda akan mereset seluruh riwayat pengerjaan siswa pada ujian:\n"${selectedExamLabel}"\n\nSemua data peserta di tabel monitoring, jawaban, nilai, dan log kecurangan pada ujian tersebut akan DIKOSONGKAN sehingga siswa dapat mengerjakan ulang dari awal.\n\nLanjutkan reset?`
+        : `PERINGATAN KERAS: Anda memilih "-- Semua Ujian --".\n\nSeluruh riwayat pengerjaan siswa di SEMUA UJIAN akan DIKOSONGKAN!\n\nLanjutkan reset semua riwayat ujian?`;
+
+      if (!confirm(confirmText)) return;
+
+      showLoading('Mereset riwayat ujian & mengosongkan monitoring...');
+      try {
+        const sb = getSupabaseClient();
+        const { data, error } = await sb.rpc('cbt_reset_exam_monitoring', {
+          p_token: STATE.token,
+          p_exam_id: selectedExamId || ''
+        });
+        hideLoading();
+
+        if (error) throw new Error(error.message);
+
+        if (data && data.success) {
+          // Kosongkan langsung cache & tampilan monitoringTableBody
+          window._monitoringCache = [];
+          const tbody = document.getElementById('monitoringTableBody');
+          if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">Data monitoring telah dikosongkan.</td></tr>';
+          }
+
+          showToast(data.message, 'success');
+
+          // Segarkan statistik dashboard guru di latar belakang
+          if (typeof refreshTeacherData === 'function') {
+            refreshTeacherData();
+          }
+        } else {
+          showToast((data && data.message) ? data.message : 'Gagal mereset riwayat ujian.', 'error');
+        }
+      } catch (err) {
+        hideLoading();
+        showToast(err.message || 'Terjadi kesalahan saat mereset riwayat ujian.', 'error');
+      }
+    };
+
+    // 2. Sisipkan tombol "Reset Riwayat Ujian (Filter)" di bagian atas halaman Monitoring
+    function injectResetMonitoringHeaderButton() {
+      const tabMon = document.getElementById('tabMonitoring');
+      if (!tabMon || document.getElementById('btnResetFilteredExamHistory')) return;
+
+      const headerArea = tabMon.querySelector('.page-header');
+      if (!headerArea) return;
+
+      const resetBtn = document.createElement('button');
+      resetBtn.id = 'btnResetFilteredExamHistory';
+      resetBtn.type = 'button';
+      resetBtn.className = 'btn btn-warning';
+      resetBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Reset Riwayat Ujian (Filter)';
+      resetBtn.onclick = window.handleResetFilteredExamHistory;
+
+      // Masukkan ke container tombol yang sudah ada atau langsung ke sisi kanan page-header
+      const existingWrapper = headerArea.querySelector('div[style*="display:flex"]');
+      if (existingWrapper) {
+        existingWrapper.insertBefore(resetBtn, existingWrapper.firstChild);
+      } else {
+        const reloadBtn = headerArea.querySelector('button[onclick*="loadMonitoringData"]');
+        if (reloadBtn) {
+          const wrapper = document.createElement('div');
+          wrapper.style.display = 'flex';
+          wrapper.style.flexWrap = 'wrap';
+          wrapper.style.gap = '10px';
+          reloadBtn.parentNode.insertBefore(wrapper, reloadBtn);
+          wrapper.appendChild(resetBtn);
+          wrapper.appendChild(reloadBtn);
+        } else {
+          headerArea.appendChild(resetBtn);
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', injectResetMonitoringHeaderButton);
+    } else {
+      injectResetMonitoringHeaderButton();
+    }
+  })();
+</script>
 </body>
 </html>
